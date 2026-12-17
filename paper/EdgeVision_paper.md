@@ -177,6 +177,8 @@ A confirmation campaign (v4) has been designed and its plan frozen in code; it h
 |---|---:|---:|---|---:|
 | W16: KD from W64 minus CE (primary) | 10 | [ ] | [ ] | — |
 
+**Forecast recorded before the run** (`v4/PREDICTIONS.md`). From the pilot and the tuning runs, the primary contrast is forecast at +0.45 pp (80% interval 0.0 to +0.9), with a 0.54 probability that its 95% interval excludes zero. The W8 student is forecast to gain from distillation on full data (probability 0.80), which would mean the pilot's W8 result does not replicate. Tuned label smoothing is forecast to match or beat distillation for both students.
+
 ## 8. Conclusion
 
 Below about 4K parameters, these CNNs lose accuracy fast, and distillation from a larger teacher stops helping: a 4.2K-parameter student gained in every pilot seed, while a 1.25K-parameter student did not. INT8 quantization gave no speed-up for a 1.25K-parameter model on an x86 CPU. These are exploratory findings from a small protocol; a 10-seed, full-data confirmation with a frozen analysis plan will test the main one.

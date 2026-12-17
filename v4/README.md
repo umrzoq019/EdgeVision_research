@@ -18,6 +18,11 @@
 | t1 (core) | 0 of 95 | About 5 hours on a T4, by the notebook's estimate |
 | t2, t3 | 0 | Optional |
 
+## Checks
+
+- 17 Dec 2026: `python edgevision_v4.py smoke` passed end to end on CPU with PyTorch 2.15.0 (synthetic data: tune, select, t1, t3, analysis, gated test, INT8 benchmark).
+- Forecast of the results, recorded before the run: [`PREDICTIONS.md`](PREDICTIONS.md).
+
 ## Run
 
 Open the notebook in Colab with a T4 GPU. After every reset run cells 1, 2 and 3 (status), then continue from the first unfinished cell. Run cell 15 (save and verify) before closing the tab.
