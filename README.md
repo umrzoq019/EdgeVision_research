@@ -1,82 +1,49 @@
 # EdgeVision
 
-## Accuracy vs. Efficiency in Small CNNs
+**Does knowledge distillation help CNNs below 100K parameters?** A multi-seed study of accuracy, distillation and INT8 quantization for CNNs with 1,250 to 75,946 parameters on CIFAR-10.
 
-EdgeVision is a reproducible CPU-focused study of the accuracy/efficiency trade-off in deliberately small convolutional neural networks on CIFAR-10.
+Paper draft: [`paper/EdgeVision_paper.md`](paper/EdgeVision_paper.md) (December 2026). Pilot results are complete; the confirmation run (v4) is designed but has not run yet.
 
-### Research question
+## Main results so far
 
-> How much classification accuracy can be retained as a CNN is progressively reduced in parameter count and computational cost, and can compression techniques recover part of the lost accuracy without sacrificing the efficiency advantage?
+| Finding | Evidence | Status |
+|---|---|---|
+| Accuracy falls from 61.8% to 35.2% as parameters drop from 75,946 to 1,250 | v2, 3 seeds, 1,000-image test set | Complete |
+| KD does not reliably help the 1,250-parameter model: +0.53 pp, 95% CI −4.6 to +5.6 | v2, 3 seeds, test set | Complete |
+| KD helps a 16-channel student in all 3 seeds (+0.40 and +0.73 pp) but not an 8-channel one (−0.33 and −0.17 pp) | v3 pilot, validation set | Exploratory |
+| INT8 post-training quantization of the 1,250-parameter model: −1.6 pp, not faster (0.94×) on x86 | v2, seed 42 only | Provisional |
+| Primary contrast: W16 student, KD from W64 minus plain training, 10 seeds, full data | v4 | Not run yet |
 
-## Current status — 5 October 2026
+![Accuracy against parameters](paper/figures/fig1_accuracy_vs_parameters.png)
 
-The core project is **research-complete enough to package and present**, but the repository should distinguish verified results from provisional ones.
+## Repository layout
 
-### Current multi-seed result
+| Folder | What it holds |
+|---|---|
+| [`paper/`](paper/) | Paper draft, figures, and `make_figures.py`, which rebuilds the figures from the result files (needs only pandas and matplotlib) |
+| [`v2/`](v2/) | First campaign: SmallCNNv2, TinyCNNv2, NanoCNNv2; 3-seed baselines, distillation, ablation, INT8; scripts, results, figures, docs and tests |
+| [`v3/`](v3/) | Width-family campaign (W8 to W64): code, pilot results (24 of 24 runs, validation only), the 27 October audit and the analysis policy |
+| [`v4/`](v4/) | Confirmation campaign for a Colab GPU: one resumable script, the notebook, and tuning results recovered from a console log |
+| [`docs/`](docs/) | [`PROJECT_HISTORY.md`](docs/PROJECT_HISTORY.md): what each version changed and why |
 
-| Model | Test accuracy | Parameters | Size | CPU latency |
-|---|---:|---:|---:|---:|
-| SmallCNNv2 | **61.83% ± 1.47** | 75,946 | 0.298 MB | 1.361 ms |
-| TinyCNNv2 | **40.03% ± 1.53** | 4,218 | 0.0215 MB | 0.668 ms |
-| NanoCNNv2 | **35.20% ± 0.78** | 1,250 | 0.0097 MB | 0.316 ms |
-| Nano + distillation | **35.73% ± 1.27** | 1,250 | 0.0099 MB | 0.322 ms |
-| Nano + INT8 | **PROVISIONAL / DO NOT CITE YET** | 1,250 expected | — | — |
+Model checkpoints (`*.pt`) and CIFAR-10 are not stored in git.
 
-The recorded Nano result removes **98.35% of the parameters** and **96.73% of the model size** relative to SmallCNNv2 while retaining 35.20% accuracy.
-
-### Important quantization audit
-
-An earlier standalone INT8 script defined a Nano architecture that did **not exactly match** the canonical `NanoCNNv2` in `train_v2.py`. Therefore its 34.10% / 0.008512 MB / 0.5617 ms result is retained as historical/provisional evidence but must not be presented as the final INT8 result.
-
-The corrected quantization experiment must load the exact trained `NanoCNNv2` checkpoint before the paper is frozen.
-
-## Repository
-
-```text
-EdgeVision_research/
-├── README.md
-├── requirements.txt
-├── LICENSE
-├── .gitignore
-├── src/
-│   ├── train_v2.py
-│   ├── benchmark_repeated.py
-│   ├── distill_v2.py
-│   ├── distill_ablation.py
-│   ├── quantize_dynamic_corrected.py
-│   ├── validate_artifacts.py
-│   └── plot_results.py
-├── docs/
-│   ├── REPRODUCE.md
-│   ├── RESEARCH_STATUS.md
-│   └── RESULT_PROVENANCE.md
-├── results/
-│   ├── verified/
-│   └── provisional/
-├── figures/
-├── paper/
-│   └── outline.md
-└── .github/workflows/python-check.yml
-```
-
-## Quick start
+## Reproduce
 
 ```bash
-python -m pip install -r requirements.txt
-python -m py_compile src/*.py
+pip install -r requirements.txt
+python paper/make_figures.py          # rebuilds both paper figures from the result files
+cd v2 && pytest -q tests/             # checks v2 parameter counts and output shapes (needs torch)
 ```
 
-Then follow [`docs/REPRODUCE.md`](docs/REPRODUCE.md) in order.
-
-## What makes the project credible
-
-- explicit model scaling rather than a single model;
-- repeated CPU benchmarking;
-- three-seed robustness for the main comparison;
-- knowledge-distillation ablation;
-- transparent negative/provisional results;
-- reproducible scripts and documented experimental settings.
+- **v2:** run from inside `v2/`; see [`v2/docs/V2_METHODOLOGY.md`](v2/docs/V2_METHODOLOGY.md).
+- **v3:** see [`v3/README.md`](v3/README.md).
+- **v4:** open [`v4/EdgeVision_v4_colab.ipynb`](v4/EdgeVision_v4_colab.ipynb) in Colab with a T4 GPU and follow its first cell; see [`v4/README.md`](v4/README.md).
 
 ## Do not overclaim
 
-This is an empirical CIFAR-10 study of custom CNNs. It does **not** establish that NanoCNN is generally optimal for edge deployment, that INT8 is universally beneficial, or that the measured latency transfers unchanged to every CPU/device.
+This is an empirical CIFAR-10 study of custom CNNs trained on 9,000 images. It does not show that any model is optimal for edge devices, that INT8 is generally beneficial, or that the cloud-CPU latencies transfer to phones or microcontrollers. The capacity result is exploratory until v4 runs.
+
+## License and citation
+
+MIT license. Citation metadata is in [`CITATION.cff`](CITATION.cff).

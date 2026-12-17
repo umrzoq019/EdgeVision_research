@@ -1,0 +1,33 @@
+{
+  "campaign": "pilot_v1",
+  "phase": "pilot",
+  "expected_runs": 24,
+  "complete_runs": 24,
+  "incomplete_runs": [],
+  "not_started": [],
+  "test_files": 0,
+  "test_status": "No final test results present; no test claim made",
+  "plan": {
+    "phase": "pilot",
+    "datasets": [
+      "CIFAR10"
+    ],
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "train_size": 9000,
+    "val_size": 1000,
+    "epochs": 30,
+    "temperature": 2.0,
+    "soft_weight": 0.25,
+    "split_seed": 2026
+  },
+  "limitations": [
+    "Weights/checkpoint tensors not loaded or validated.",
+    "Environment fields describe saved records; per-epoch version provenance is unavailable.",
+    "Intervals concern seed variability on fixed checkpoint-selecting validation data; no multiple-comparison adjustment.",
+    "Incomplete runs are inventory only and excluded from group statistics."
+  ]
+}

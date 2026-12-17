@@ -1,0 +1,4 @@
+numpy
+scipy
+matplotlib
+# Colab normally supplies compatible torch and torchvision. Record versions; do not blindly upgrade mid-experiment.

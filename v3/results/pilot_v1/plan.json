@@ -1,0 +1,17 @@
+{
+  "phase": "pilot",
+  "datasets": [
+    "CIFAR10"
+  ],
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "train_size": 9000,
+  "val_size": 1000,
+  "epochs": 30,
+  "temperature": 2.0,
+  "soft_weight": 0.25,
+  "split_seed": 2026
+}

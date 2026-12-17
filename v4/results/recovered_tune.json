@@ -1,0 +1,405 @@
+{
+ "source": "console log of the 2026-11-24 Colab session (tune runs were not persisted to Drive); validation accuracy of the best-validation checkpoint; teacher W64 rows excluded",
+ "rows": [
+  {
+   "method": "CE",
+   "width": 8,
+   "seed": 7,
+   "T": null,
+   "w": null,
+   "eps": null,
+   "val": 45.78,
+   "last": 45.5
+  },
+  {
+   "method": "LS",
+   "width": 8,
+   "seed": 7,
+   "T": null,
+   "w": null,
+   "eps": 0.05,
+   "val": 46.22,
+   "last": 45.88
+  },
+  {
+   "method": "LS",
+   "width": 8,
+   "seed": 7,
+   "T": null,
+   "w": null,
+   "eps": 0.1,
+   "val": 46.88,
+   "last": 46.66
+  },
+  {
+   "method": "LS",
+   "width": 8,
+   "seed": 7,
+   "T": null,
+   "w": null,
+   "eps": 0.2,
+   "val": 48.28,
+   "last": 47.62
+  },
+  {
+   "method": "KD",
+   "width": 8,
+   "seed": 7,
+   "T": 2.0,
+   "w": 0.25,
+   "eps": null,
+   "val": 46.64,
+   "last": 46.28
+  },
+  {
+   "method": "KD",
+   "width": 8,
+   "seed": 7,
+   "T": 2.0,
+   "w": 0.5,
+   "eps": null,
+   "val": 47.52,
+   "last": 47.28
+  },
+  {
+   "method": "KD",
+   "width": 8,
+   "seed": 7,
+   "T": 2.0,
+   "w": 0.9,
+   "eps": null,
+   "val": 47.04,
+   "last": 47.0
+  },
+  {
+   "method": "KD",
+   "width": 8,
+   "seed": 7,
+   "T": 4.0,
+   "w": 0.25,
+   "eps": null,
+   "val": 47.12,
+   "last": 47.12
+  },
+  {
+   "method": "KD",
+   "width": 8,
+   "seed": 7,
+   "T": 4.0,
+   "w": 0.5,
+   "eps": null,
+   "val": 47.4,
+   "last": 46.92
+  },
+  {
+   "method": "KD",
+   "width": 8,
+   "seed": 7,
+   "T": 4.0,
+   "w": 0.9,
+   "eps": null,
+   "val": 45.4,
+   "last": 44.98
+  },
+  {
+   "method": "CE",
+   "width": 16,
+   "seed": 7,
+   "T": null,
+   "w": null,
+   "eps": null,
+   "val": 56.48,
+   "last": 56.34
+  },
+  {
+   "method": "LS",
+   "width": 16,
+   "seed": 7,
+   "T": null,
+   "w": null,
+   "eps": 0.05,
+   "val": 56.96,
+   "last": 56.82
+  },
+  {
+   "method": "LS",
+   "width": 16,
+   "seed": 7,
+   "T": null,
+   "w": null,
+   "eps": 0.1,
+   "val": 57.3,
+   "last": 57.16
+  },
+  {
+   "method": "LS",
+   "width": 16,
+   "seed": 7,
+   "T": null,
+   "w": null,
+   "eps": 0.2,
+   "val": 57.54,
+   "last": 57.46
+  },
+  {
+   "method": "KD",
+   "width": 16,
+   "seed": 7,
+   "T": 2.0,
+   "w": 0.25,
+   "eps": null,
+   "val": 56.98,
+   "last": 56.94
+  },
+  {
+   "method": "KD",
+   "width": 16,
+   "seed": 7,
+   "T": 2.0,
+   "w": 0.5,
+   "eps": null,
+   "val": 56.5,
+   "last": 56.5
+  },
+  {
+   "method": "KD",
+   "width": 16,
+   "seed": 7,
+   "T": 2.0,
+   "w": 0.9,
+   "eps": null,
+   "val": 56.9,
+   "last": 56.9
+  },
+  {
+   "method": "KD",
+   "width": 16,
+   "seed": 7,
+   "T": 4.0,
+   "w": 0.25,
+   "eps": null,
+   "val": 56.84,
+   "last": 56.72
+  },
+  {
+   "method": "KD",
+   "width": 16,
+   "seed": 7,
+   "T": 4.0,
+   "w": 0.5,
+   "eps": null,
+   "val": 56.88,
+   "last": 56.5
+  },
+  {
+   "method": "KD",
+   "width": 16,
+   "seed": 7,
+   "T": 4.0,
+   "w": 0.9,
+   "eps": null,
+   "val": 56.56,
+   "last": 56.26
+  },
+  {
+   "method": "CE",
+   "width": 8,
+   "seed": 8,
+   "T": null,
+   "w": null,
+   "eps": null,
+   "val": 47.18,
+   "last": 45.92
+  },
+  {
+   "method": "LS",
+   "width": 8,
+   "seed": 8,
+   "T": null,
+   "w": null,
+   "eps": 0.05,
+   "val": 47.76,
+   "last": 47.06
+  },
+  {
+   "method": "LS",
+   "width": 8,
+   "seed": 8,
+   "T": null,
+   "w": null,
+   "eps": 0.1,
+   "val": 47.7,
+   "last": 47.04
+  },
+  {
+   "method": "LS",
+   "width": 8,
+   "seed": 8,
+   "T": null,
+   "w": null,
+   "eps": 0.2,
+   "val": 49.16,
+   "last": 48.5
+  },
+  {
+   "method": "KD",
+   "width": 8,
+   "seed": 8,
+   "T": 2.0,
+   "w": 0.25,
+   "eps": null,
+   "val": 47.78,
+   "last": 47.08
+  },
+  {
+   "method": "KD",
+   "width": 8,
+   "seed": 8,
+   "T": 2.0,
+   "w": 0.5,
+   "eps": null,
+   "val": 47.66,
+   "last": 47.32
+  },
+  {
+   "method": "KD",
+   "width": 8,
+   "seed": 8,
+   "T": 2.0,
+   "w": 0.9,
+   "eps": null,
+   "val": 46.88,
+   "last": 46.54
+  },
+  {
+   "method": "KD",
+   "width": 8,
+   "seed": 8,
+   "T": 4.0,
+   "w": 0.25,
+   "eps": null,
+   "val": 47.18,
+   "last": 46.58
+  },
+  {
+   "method": "KD",
+   "width": 8,
+   "seed": 8,
+   "T": 4.0,
+   "w": 0.5,
+   "eps": null,
+   "val": 47.14,
+   "last": 47.06
+  },
+  {
+   "method": "KD",
+   "width": 8,
+   "seed": 8,
+   "T": 4.0,
+   "w": 0.9,
+   "eps": null,
+   "val": 46.26,
+   "last": 45.68
+  },
+  {
+   "method": "CE",
+   "width": 16,
+   "seed": 8,
+   "T": null,
+   "w": null,
+   "eps": null,
+   "val": 56.7,
+   "last": 56.7
+  },
+  {
+   "method": "LS",
+   "width": 16,
+   "seed": 8,
+   "T": null,
+   "w": null,
+   "eps": 0.05,
+   "val": 57.22,
+   "last": 56.78
+  },
+  {
+   "method": "LS",
+   "width": 16,
+   "seed": 8,
+   "T": null,
+   "w": null,
+   "eps": 0.1,
+   "val": 57.42,
+   "last": 57.24
+  },
+  {
+   "method": "LS",
+   "width": 16,
+   "seed": 8,
+   "T": null,
+   "w": null,
+   "eps": 0.2,
+   "val": 57.78,
+   "last": 57.62
+  },
+  {
+   "method": "KD",
+   "width": 16,
+   "seed": 8,
+   "T": 2.0,
+   "w": 0.25,
+   "eps": null,
+   "val": 57.64,
+   "last": 57.56
+  },
+  {
+   "method": "KD",
+   "width": 16,
+   "seed": 8,
+   "T": 2.0,
+   "w": 0.5,
+   "eps": null,
+   "val": 58.1,
+   "last": 57.78
+  },
+  {
+   "method": "KD",
+   "width": 16,
+   "seed": 8,
+   "T": 2.0,
+   "w": 0.9,
+   "eps": null,
+   "val": 57.68,
+   "last": 57.68
+  },
+  {
+   "method": "KD",
+   "width": 16,
+   "seed": 8,
+   "T": 4.0,
+   "w": 0.25,
+   "eps": null,
+   "val": 56.82,
+   "last": 56.66
+  },
+  {
+   "method": "KD",
+   "width": 16,
+   "seed": 8,
+   "T": 4.0,
+   "w": 0.5,
+   "eps": null,
+   "val": 56.88,
+   "last": 56.46
+  },
+  {
+   "method": "KD",
+   "width": 16,
+   "seed": 8,
+   "T": 4.0,
+   "w": 0.9,
+   "eps": null,
+   "val": 57.22,
+   "last": 56.86
+  }
+ ]
+}
